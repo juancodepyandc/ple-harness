@@ -843,6 +843,7 @@ class Agent:
     self.reviewed = False  # whether the pre-finish review gate has run
     self.steps = 0  # tool rounds so far
     self.targets: list[str] = []  # deliverable paths named in the task
+    self.force = 0  # model calls left that must call a tool (after a checkpoint)
 
   async def missing_targets(self) -> list[str]:
     """Returns the deliverable paths named in the task that do not exist yet."""
@@ -892,7 +893,15 @@ class Agent:
       if left is not None and left < self.finish_margin:
         return await self.finish("Time is almost up.")
       try:
-        reply = await self.complete(head=head)
+        if self.force > 0:
+          self.force -= 1
+          try:
+            reply = await self.complete(head=head, tool_choice="required")
+          except openai.BadRequestError:
+            self.force = 0
+            reply = await self.complete(head=head)
+        else:
+          reply = await self.complete(head=head)
       except OutOfTime:
         return await self.finish(
             "Time is almost up, and the model is not answering."
@@ -963,11 +972,13 @@ class Agent:
       if self.steps in (25, 40, 60, 90, 120):
         missing = await self.missing_targets()
         if missing:
-          self.messages[-1]["content"] += (
-              "\n[Checkpoint: no file exists yet at " + ", ".join(missing)
-              + ". Stop exploring now. In your next calls write a COMPLETE version of every deliverable from what"
-              " you know so far, with your best engineering estimates where data is still uncertain (state the"
-              " assumption, never a placeholder). Then continue improving it in place.]")
+          self.messages.append({"role": "user", "content": (
+              "CHECKPOINT from the harness: no file exists yet at " + ", ".join(missing)
+              + ". Stop exploring now. Your very next tool calls must write a COMPLETE version of every deliverable"
+              " (use write_file, or bash with python for zip/docx/xlsx), built from what you already know, with your"
+              " best engineering estimates where data is still uncertain (state the assumption; never a placeholder)."
+              " Only after the file exists, continue improving it in place.")})
+          self.force = 3
       if self.prompt_tokens > self.compact_at():
         await self.compact()
 
