@@ -138,7 +138,8 @@ Work like a careful engineer who will stamp the result:
 and extract the text of every relevant document with code: PDFs (pdftotext -layout, or python pypdf/pdfplumber), \
 DOCX (python-docx or unzip word/document.xml), XLSX/CSV (openpyxl, pandas, csv), EML/MSG (python email), DXF (ezdxf \
 or read the text entities). Save extracted text under /tmp/extract/ so you can grep it again. Scanned pages with no \
-text layer must still be read: render them (pdftoppm) and read the images, or OCR them if a tool exists.
+text layer must still be read: render them (pdftoppm) and read the images, or OCR them if a tool exists. Do not \
+sink more than about 15% of your time into decoding images or drawings: take what the text records give first.
 2. Write a requirements checklist to /tmp/notes.md: every explicit ask in the task (each question, file, format, \
 column, unit, date, naming, "commit to one answer", sign-off), the governing documents and code clauses, and the \
 key inputs with their source. Keep this file updated with decisions, numbers and open items; it survives when \
@@ -959,12 +960,14 @@ class Agent:
       left = self.session.time_left()
       if left is not None:
         self.messages[-1]["content"] += f"\n[{int(left // 60)} minutes left]"
-      if self.steps in (40, 80, 120):
+      if self.steps in (25, 40, 60, 90, 120):
         missing = await self.missing_targets()
         if missing:
           self.messages[-1]["content"] += (
-              "\n[Reminder: no file exists yet at " + ", ".join(missing)
-              + ". Write a complete first version there now, then keep improving it.]")
+              "\n[Checkpoint: no file exists yet at " + ", ".join(missing)
+              + ". Stop exploring now. In your next calls write a COMPLETE version of every deliverable from what"
+              " you know so far, with your best engineering estimates where data is still uncertain (state the"
+              " assumption, never a placeholder). Then continue improving it in place.]")
       if self.prompt_tokens > self.compact_at():
         await self.compact()
 
