@@ -1,0 +1,1 @@
+I'll start by orienting myself in the project folder.

@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-12-11T02:30:51Z",
+  "harness": {
+    "name": "zenaros",
+    "model_api": "google-cloud/glm-5.2",
+    "tree": "e722213c6c6758aaf1ef884c37fd02623cefe2ba197479168b0219efda2ea89f",
+    "files": {
+      ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
+      "README.md": "100644 a4fad72e81ca01ccd7ca9e8064cc5944a858a1eb",
+      "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
+      "serve.py": "100644 61945243de7be7e6f0b56cbf3f8c282fb29ed578",
+      "submission.yaml": "100644 715fa239ec9f3cc8e4451306aad2fbfaebf66400",
+      "taskbridge.py": "100644 5a90861f099b278bac47e4d61ce9c07b1d7653ce"
+    },
+    "commit": "e5ba3b1e2864b7d282814f4d88c8db6e33e83e4b",
+    "dirty": false
+  },
+  "tasks": {
+    "data-hall-device-takeoff": {
+      "run": "zen-v4-ddt",
+      "trial": "data-hall-device-takeoff__H7Zionk",
+      "ended": "ok",
+      "reward": 0.052174,
+      "tree": "e722213c6c6758aaf1ef884c37fd02623cefe2ba197479168b0219efda2ea89f",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip": "42522c04da65114141e65cc0d5f3062601e93023"
+      },
+      "final_message": "91afb19d14e5e3c054977391346036edce4246fb",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}
