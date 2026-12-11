@@ -844,6 +844,8 @@ class Agent:
     self.steps = 0  # tool rounds so far
     self.targets: list[str] = []  # deliverable paths named in the task
     self.force = 0  # model calls left that must call a tool (after a checkpoint)
+    self.budget0: float | None = None  # time left at the first tool round
+    self.time_marks = [0.35, 0.6, 0.8]  # budget fractions that also trigger a checkpoint
 
   async def missing_targets(self) -> list[str]:
     """Returns the deliverable paths named in the task that do not exist yet."""
@@ -969,7 +971,15 @@ class Agent:
       left = self.session.time_left()
       if left is not None:
         self.messages[-1]["content"] += f"\n[{int(left // 60)} minutes left]"
-      if self.steps in (25, 40, 60, 90, 120):
+      due = self.steps in (25, 40, 60, 90, 120)
+      if left is not None:
+        if self.budget0 is None:
+          self.budget0 = max(left, 1.0)
+        spent = 1 - left / self.budget0
+        while self.time_marks and spent >= self.time_marks[0]:
+          self.time_marks.pop(0)
+          due = True
+      if due:
         missing = await self.missing_targets()
         if missing:
           self.messages.append({"role": "user", "content": (
