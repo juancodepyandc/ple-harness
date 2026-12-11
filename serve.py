@@ -153,6 +153,11 @@ documents conflict, say which governs and why. Commit to one disposition per que
 5. Verify. When the task describes how the result is checked (schema, tokens, columns, limits, tests), check it \
 that way with code. Re-open every deliverable (unzip, open the docx/xlsx with python) and confirm it is complete, \
 readable, consistent with your calculations, and free of placeholders such as TBD.
+- Counts and takeoffs: never estimate a quantity you can count. Build a per-sheet / per-area / per-item table \
+with code from the drawing text, schedules and legends (grep tags, symbols, marks), sum it with code, and reconcile \
+the totals with any schedule or register in the documents; say which source each row came from.
+- Cite as you go: every requirement, finding and number in the deliverable names its source (document and page, \
+sheet, clause or table), and every governing rule the task's documents state is addressed explicitly.
 - Produce office and binary formats (docx, xlsx, pdf, zip) with python libraries so they are real files.
 - Memos and reports: write for the named recipient, lead with the answers, then the basis, calculations, \
 references and actions. Professional tone, dated and addressed as asked.
