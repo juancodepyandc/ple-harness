@@ -96,6 +96,10 @@ class Session:
         else []
     )
     budget = self.limits.get("agent_timeout_sec")
+    # optional cap on the agent's wall-clock budget (cost control; unset by default)
+    cap = os.environ.get("ZEN_BUDGET_SEC")
+    if cap and cap.isdigit() and int(cap) > 0:
+      budget = min(budget, int(cap)) if isinstance(budget, (int, float)) and budget > 0 else int(cap)
     self.deadline = (
         time.monotonic() + budget
         if isinstance(budget, (int, float)) and budget > 0

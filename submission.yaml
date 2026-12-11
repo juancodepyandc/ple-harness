@@ -22,3 +22,4 @@ serve: /opt/harness/venv/bin/python {src}/serve.py
 # 32,000-token reply (raise it for a model with a larger window)
 env:
   COMPACT_AT_TOKENS: "90000"
+  ZEN_BUDGET_SEC: "3600"  # dev only: 1 h cap on the slow free model
