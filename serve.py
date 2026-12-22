@@ -848,20 +848,48 @@ class Agent:
     self.reviewed = False  # whether the pre-finish review gate has run
     self.steps = 0  # tool rounds so far
     self.targets: list[str] = []  # deliverable paths named in the task
+    self.baseline: dict[str, str] = {}  # their modification times at the start
     self.force = 0  # model calls left that must call a tool (after a checkpoint)
     self.budget0: float | None = None  # time left at the first tool round
     self.time_marks = [0.35, 0.6, 0.8]  # budget fractions that also trigger a checkpoint
 
-  async def missing_targets(self) -> list[str]:
-    """Returns the deliverable paths named in the task that do not exist yet."""
+  async def target_stamps(self) -> dict[str, str]:
+    """Returns each deliverable path's modification time ("" when absent)."""
     if not self.targets:
-      return []
-    cmd = "; ".join(f"test -e {json.dumps(t)} || echo {json.dumps(t)}" for t in self.targets)
+      return {}
+    cmd = "; ".join(
+        f"echo {json.dumps(t)}=$(stat -c %Y {json.dumps(t)} 2>/dev/null)" for t in self.targets
+    )
     try:
       out = await self.run_tool("bash", {"command": cmd, "timeout_sec": 30})
     except Exception:  # pylint: disable=broad-except
+      return {}
+    stamps = {}
+    for line in str(out).splitlines():
+      path, sep, stamp = line.partition("=")
+      if sep and path in self.targets:
+        stamps[path] = stamp.strip()
+    return stamps
+
+  async def missing_targets(self) -> list[str]:
+    """Returns the deliverable paths named in the task that are not written yet.
+
+    A path is missing when it does not exist, or when it is a starter file the
+    task shipped in an output/submission folder and has not been rewritten.
+    """
+    now = await self.target_stamps()
+    if not now:
       return []
-    return [t for t in self.targets if t in out]
+    missing = []
+    for t in self.targets:
+      if t not in now:
+        continue
+      before = self.baseline.get(t, "")
+      if not now[t]:
+        missing.append(t)
+      elif before and now[t] == before and re.search(r"/(output|outputs|submission|deliverables?)/", t):
+        missing.append(t)
+    return missing
 
   async def run(self) -> str:
     """Runs the agent tool-calling loop until the task is complete.
@@ -893,6 +921,7 @@ class Agent:
         m.rstrip(".,;:)`'\"")
         for m in re.findall(r"(/(?:filesystem|app|workspace|home|tmp)/[^\s`'\"<>]+\.[A-Za-z0-9]{2,5})", self.session.instruction)
     ))[:12]
+    self.baseline = await self.target_stamps()
     # head: the text of an answer cut off at the output limit
     nudges, head = 0, ""
     while True:
@@ -944,7 +973,7 @@ class Agent:
           self.reviewed = True
           missing = await self.missing_targets()
           self.messages.append({"role": "user", "content": REVIEW_PROMPT + (
-              "\nThese deliverable paths named in the task do not exist yet: " + ", ".join(missing) if missing else "")})
+              "\nThese deliverable paths named in the task are not written yet: " + ", ".join(missing) if missing else "")})
           continue
         if visible(reply.text) or nudges >= 2:
           return text or self.session.final_message
@@ -988,7 +1017,7 @@ class Agent:
         missing = await self.missing_targets()
         if missing:
           self.messages.append({"role": "user", "content": (
-              "CHECKPOINT from the harness: no file exists yet at " + ", ".join(missing)
+              "CHECKPOINT from the harness: no deliverable has been written yet at " + ", ".join(missing)
               + ". Stop exploring now. Your very next tool calls must write a COMPLETE version of every deliverable"
               " (use write_file, or bash with python for zip/docx/xlsx), built from what you already know, with your"
               " best engineering estimates where data is still uncertain (state the assumption; never a placeholder)."
