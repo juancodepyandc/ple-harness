@@ -1,34 +1,60 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-11T02:30:51Z",
+  "created": "2026-12-22T06:15:32Z",
   "harness": {
     "name": "zenaros",
-    "model_api": "google-cloud/glm-5.2",
-    "tree": "e722213c6c6758aaf1ef884c37fd02623cefe2ba197479168b0219efda2ea89f",
+    "model_api": "google-cloud/gpt-oss-120b",
+    "tree": "4c05b1bccaebf70d89f1b8b31e00404624439ff3e90aa3bd4e67410fe7097c9b",
     "files": {
       ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
       "README.md": "100644 a4fad72e81ca01ccd7ca9e8064cc5944a858a1eb",
       "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
-      "serve.py": "100644 61945243de7be7e6f0b56cbf3f8c282fb29ed578",
-      "submission.yaml": "100644 715fa239ec9f3cc8e4451306aad2fbfaebf66400",
+      "serve.py": "100644 08338ca041115d49fdca782316f6af218e43b6f2",
+      "submission.yaml": "100644 d7d51525308d733d5bd9b027c411d968b8530e73",
       "taskbridge.py": "100644 5a90861f099b278bac47e4d61ce9c07b1d7653ce"
     },
-    "commit": "e5ba3b1e2864b7d282814f4d88c8db6e33e83e4b",
+    "commit": "c405c5ac42d8fbf03ceaf35abf6bcbbeec1e639b",
     "dirty": false
   },
   "tasks": {
     "data-hall-device-takeoff": {
-      "run": "zen-v4-ddt",
-      "trial": "data-hall-device-takeoff__H7Zionk",
-      "ended": "ok",
-      "reward": 0.052174,
-      "tree": "e722213c6c6758aaf1ef884c37fd02623cefe2ba197479168b0219efda2ea89f",
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "v5-ddt",
+      "trial": "data-hall-device-takeoff__NaFan5W",
+      "ended": "ok",
+      "reward": 0.13913,
+      "tree": "4c05b1bccaebf70d89f1b8b31e00404624439ff3e90aa3bd4e67410fe7097c9b",
       "files": {
-        "filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip": "42522c04da65114141e65cc0d5f3062601e93023"
+        "filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip": "50c3eafea876365f0cb464daf1c68777159b54af"
       },
-      "final_message": "91afb19d14e5e3c054977391346036edce4246fb",
+      "final_message": "519a8c7415e8de6310b8b46934b5d73e98a99e59",
+      "deleted": [],
+      "skipped": []
+    },
+    "cooling-water-flush-plan": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "b-1797915094",
+      "trial": "cooling-water-flush-plan__WiPnsMB",
+      "ended": "ok",
+      "reward": 0.072222,
+      "tree": "4c05b1bccaebf70d89f1b8b31e00404624439ff3e90aa3bd4e67410fe7097c9b",
+      "files": {
+        "filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip": "604feb84bfe8f45b23791258768a943ed22921e3"
+      },
+      "final_message": "6af733175abf2e083c4358815f52a3886763f1c2",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-center-site-model": {
+      "run": "b-1797919551",
+      "trial": "data-center-site-model__LZ6iB46",
+      "ended": "harness: NonZeroAgentExitCodeError",
+      "reward": 0.0,
+      "tree": "4c05b1bccaebf70d89f1b8b31e00404624439ff3e90aa3bd4e67410fe7097c9b",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {},
+      "final_message": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
       "deleted": [],
       "skipped": []
     }
