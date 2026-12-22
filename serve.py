@@ -167,7 +167,8 @@ DXF: ezdxf), then validate them the way a checker would and fix every error befo
 ifcopenshell.validate.validate(model, log, express_rules=True)` must report no errors (log.statements); \
 express_rules needs pytest, so if it is missing run it with express_rules=False and check the common WHERE rules \
 yourself (IfcOwnerHistory: give LastModifiedDate whenever ChangeAction is set, or leave both unset; required \
-attributes not null; Name and GlobalId unique); and \
+attributes not null; GlobalId unique; a context's TrueNorth is a 2D IfcDirection, its WorldCoordinateSystem \
+matches CoordinateSpaceDimension); and \
 ifcopenshell.geom must tessellate every product's Body. For plans and site layouts, check clearances and overlaps \
 between footprints, roads and routes with code (shapely) before writing them.
 - Templates are a contract. When the task ships templates or a schema, start each deliverable from a copy of \

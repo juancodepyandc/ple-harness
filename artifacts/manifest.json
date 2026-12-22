@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-22T17:18:25Z",
+  "created": "2026-12-22T18:16:57Z",
   "harness": {
     "name": "zenaros",
     "model_api": "google-cloud/gpt-oss-120b",
@@ -44,20 +44,6 @@
         "filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip": "604feb84bfe8f45b23791258768a943ed22921e3"
       },
       "final_message": "6af733175abf2e083c4358815f52a3886763f1c2",
-      "deleted": [],
-      "skipped": []
-    },
-    "data-hall-mep-routing-offset": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "b-1797927956",
-      "trial": "data-hall-mep-routing-offset__MwX4neP",
-      "ended": "ok",
-      "reward": 0.0,
-      "tree": "13796e8798890bcb310ee55030d42d6cfdf39141fed14e1f675618ba75e2d0a9",
-      "files": {
-        "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py": "51c727557f876db0311c30805e19a3232caa7072"
-      },
-      "final_message": "17a864f4f52e854ef5739b755b04869bd57ca981",
       "deleted": [],
       "skipped": []
     },
@@ -128,20 +114,6 @@
         "filesystem/field_eng__constructability_4d__blind/output/submission.zip": "ebaa92946bcf47534d3f58bea62a5e2618815064"
       },
       "final_message": "780ab81ac9e3d77aac4df8cb4853abfb47a4c1ff",
-      "deleted": [],
-      "skipped": []
-    },
-    "heat-rejection-life-cycle-cost": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "b-1797935940",
-      "trial": "heat-rejection-life-cycle-cost__3wbPzDV",
-      "ended": "ok",
-      "reward": 0.0,
-      "tree": "9b3598cab6d65ec63a27a567b8e01faf1523100cf7e21b47eb44f3d8bb7fd167",
-      "files": {
-        "filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip": "5c8ac61c30ad66ec2e336a2199b323db408ac2bb"
-      },
-      "final_message": "a6336bd7f641a0ffda1cae46e50cf57b50662049",
       "deleted": [],
       "skipped": []
     },
@@ -231,12 +203,12 @@
       "skipped": []
     },
     "data-center-site-model": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "r-1797956397",
       "trial": "data-center-site-model__d5bdwhE",
       "ended": "ok",
       "reward": 0.0,
       "tree": "acaa964ad722544da6955afe75eb9c51d25663c080f621f3205657168fe22457",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/frontier__DCBim__p6_002/submission/model.ifc": "ae489a87bacea81304ae6e87e5b04becb4b4e0ea"
       },
@@ -245,16 +217,44 @@
       "skipped": []
     },
     "data-hall-mep-routing": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "r-1797956397",
       "trial": "data-hall-mep-routing__7XdaMeb",
       "ended": "ok",
       "reward": 0.0,
       "tree": "acaa964ad722544da6955afe75eb9c51d25663c080f621f3205657168fe22457",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "46db142339139c8ea21c3e6b907c1d2fc70ccfa0"
       },
       "final_message": "a5c6a0ee3da67757ed830c776b6d0d7cf255e2cd",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing-offset": {
+      "run": "r-1797959911",
+      "trial": "data-hall-mep-routing-offset__efbmfFG",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "acaa964ad722544da6955afe75eb9c51d25663c080f621f3205657168fe22457",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py": "bb77576cbe7f7778ae0fc160c65fba87a994e11e"
+      },
+      "final_message": "12f47b3a0e964875a5acf5f2cbdaac02c8c40b29",
+      "deleted": [],
+      "skipped": []
+    },
+    "heat-rejection-life-cycle-cost": {
+      "run": "r-1797959911",
+      "trial": "heat-rejection-life-cycle-cost__NpEXqtf",
+      "ended": "ok",
+      "reward": 0.15,
+      "tree": "acaa964ad722544da6955afe75eb9c51d25663c080f621f3205657168fe22457",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip": "2119455ab7cd88723f1d1a9188ee30084a47a091"
+      },
+      "final_message": "00811a806e52186e50ee422da7cfd1967ca3db5b",
       "deleted": [],
       "skipped": []
     }
