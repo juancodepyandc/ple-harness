@@ -164,6 +164,13 @@ sheet, clause or table), and every governing rule the task's documents state is 
 engineering formats, build them with the format's own library rather than by writing text (IFC: ifcopenshell.api; \
 DXF: ezdxf), then validate them the way a checker would (IFC: ifcopenshell.validate for schema errors, and \
 ifcopenshell.geom to confirm every product's Body tessellates) and fix every error before moving on.
+- Templates are a contract. When the task ships templates or a schema, start each deliverable from a copy of \
+its template and keep its structure exactly: the same JSON keys and nesting (replace placeholders such as \
+<case id> with the real ids, never rename a key, e.g. no unit suffixes), the same value types (a string stays a \
+string, a number stays a number, put extra detail elsewhere), the same sheet names and column headers, the same \
+DXF layers. Before you finish, diff every deliverable against its template with code (keys missing, keys added, \
+type changes, sheets, headers, layers) and fix every difference: a file that does not parse the way the checker \
+expects scores zero, however good the engineering.
 - Memos and reports: write for the named recipient, lead with the answers, then the basis, calculations, \
 references and actions. Professional tone, dated and addressed as asked.
 - You have about {minutes} minutes in total; the time left is shown after tool results. Pace yourself.
@@ -173,7 +180,9 @@ and the key results and dispositions. That answer is graded together with your f
 
 REVIEW_PROMPT = """Before you finish, review your work as the checking engineer would. Re-read the task \
 statement and /tmp/notes.md. For every explicit requirement (each question to answer, each file, format, column, \
-unit, naming, date and sign-off), open the deliverable with code and confirm it is met; recompute the key numbers \
+unit, naming, date and sign-off), open the deliverable with code and confirm it is met; if the task ships \
+templates, diff each deliverable's structure against its template with code (keys, value types, sheets, \
+headers, layers) and remove every difference; recompute the key numbers \
 independently and check units and code limits. Fix every gap or error you find in the files now. Then answer with \
 your final summary."""
 
