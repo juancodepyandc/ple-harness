@@ -66,7 +66,8 @@ DIRECT_MCP_CHARS = 40_000
 MAX_TOOLS = 128
 KEEP_RECENT_RESULTS = 12
 FINISH_MARGIN_SEC = 180
-RETRY_WAITS = (5, 15, 30, 60, 120)
+# rate limits and outages: keep waiting (about 40 min in all) while the time budget allows
+RETRY_WAITS = (5, 15, 30, 60, 120, 240, 300, 300, 300, 300, 300, 300, 300)
 # How endpoints word an error saying the conversation no longer fits (xAI's:
 # "maximum prompt length is N but the request contains M tokens"). OpenAI's
 # error for too many tools ("'tools': array too long") does not match.
