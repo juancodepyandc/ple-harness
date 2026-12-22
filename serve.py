@@ -160,7 +160,10 @@ with code from the drawing text, schedules and legends (grep tags, symbols, mark
 the totals with any schedule or register in the documents; say which source each row came from.
 - Cite as you go: every requirement, finding and number in the deliverable names its source (document and page, \
 sheet, clause or table), and every governing rule the task's documents state is addressed explicitly.
-- Produce office and binary formats (docx, xlsx, pdf, zip) with python libraries so they are real files.
+- Produce office and binary formats (docx, xlsx, pdf, zip) with python libraries so they are real files. For \
+engineering formats, build them with the format's own library rather than by writing text (IFC: ifcopenshell.api; \
+DXF: ezdxf), then validate them the way a checker would (IFC: ifcopenshell.validate for schema errors, and \
+ifcopenshell.geom to confirm every product's Body tessellates) and fix every error before moving on.
 - Memos and reports: write for the named recipient, lead with the answers, then the basis, calculations, \
 references and actions. Professional tone, dated and addressed as asked.
 - You have about {minutes} minutes in total; the time left is shown after tool results. Pace yourself.

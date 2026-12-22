@@ -1,20 +1,20 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-22T08:25:44Z",
+  "created": "2026-12-22T09:15:28Z",
   "harness": {
     "name": "zenaros",
     "model_api": "google-cloud/gpt-oss-120b",
-    "tree": "0c3afe3c066f8eaf4ad917961c798261aee7ee992f5236e06dad688bba3dff7e",
+    "tree": "13796e8798890bcb310ee55030d42d6cfdf39141fed14e1f675618ba75e2d0a9",
     "files": {
       ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
       "README.md": "100644 a4fad72e81ca01ccd7ca9e8064cc5944a858a1eb",
       "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
-      "serve.py": "100644 807fb776d052431f363d911f0511eac077525b50",
+      "serve.py": "100644 91d1207fdac7c0428e719deb00ee62fc99ea9c78",
       "submission.yaml": "100644 d7d51525308d733d5bd9b027c411d968b8530e73",
       "taskbridge.py": "100644 5a90861f099b278bac47e4d61ce9c07b1d7653ce"
     },
-    "commit": "4286a3237f027cb580b7f5506db85a7f983ab1b3",
+    "commit": "5c5faa58fc634bff16a08c696bea9c5ee02f152a",
     "dirty": false
   },
   "tasks": {
@@ -46,29 +46,45 @@
       "deleted": [],
       "skipped": []
     },
-    "data-center-site-model": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "b-1797920947",
-      "trial": "data-center-site-model__L7ytJNb",
-      "ended": "ok",
-      "reward": 0.0,
-      "tree": "0c3afe3c066f8eaf4ad917961c798261aee7ee992f5236e06dad688bba3dff7e",
-      "files": {},
-      "final_message": "54221993f942a6e9318f48c8a21d65c645083ce4",
-      "deleted": [],
-      "skipped": []
-    },
     "data-hall-mep-routing": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "b-1797924453",
       "trial": "data-hall-mep-routing__DbP6aR9",
       "ended": "ok",
       "reward": 0.0,
       "tree": "0c3afe3c066f8eaf4ad917961c798261aee7ee992f5236e06dad688bba3dff7e",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "3b44e2b7d4d2d7f7c084e8ac59b9b226f45fb677"
       },
       "final_message": "74c81a403e246139df8925bbb0204beb20f4939d",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-center-site-model": {
+      "run": "b-1797927956",
+      "trial": "data-center-site-model__LenNamg",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "13796e8798890bcb310ee55030d42d6cfdf39141fed14e1f675618ba75e2d0a9",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "96e74f9355a0d1ca5d2741c95f90568c17b8b822"
+      },
+      "final_message": "c09bcf6ff9a1db22766f975c6a2d364b5bbbfbcc",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing-offset": {
+      "run": "b-1797927956",
+      "trial": "data-hall-mep-routing-offset__MwX4neP",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "13796e8798890bcb310ee55030d42d6cfdf39141fed14e1f675618ba75e2d0a9",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py": "51c727557f876db0311c30805e19a3232caa7072"
+      },
+      "final_message": "17a864f4f52e854ef5739b755b04869bd57ca981",
       "deleted": [],
       "skipped": []
     }
