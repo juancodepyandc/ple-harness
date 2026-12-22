@@ -162,8 +162,14 @@ the totals with any schedule or register in the documents; say which source each
 sheet, clause or table), and every governing rule the task's documents state is addressed explicitly.
 - Produce office and binary formats (docx, xlsx, pdf, zip) with python libraries so they are real files. For \
 engineering formats, build them with the format's own library rather than by writing text (IFC: ifcopenshell.api; \
-DXF: ezdxf), then validate them the way a checker would (IFC: ifcopenshell.validate for schema errors, and \
-ifcopenshell.geom to confirm every product's Body tessellates) and fix every error before moving on.
+DXF: ezdxf), then validate them the way a checker would and fix every error before moving on. IFC: \
+`import logging, ifcopenshell.validate; log = ifcopenshell.validate.json_logger(); \
+ifcopenshell.validate.validate(model, log, express_rules=True)` must report no errors (log.statements); \
+express_rules needs pytest, so if it is missing run it with express_rules=False and check the common WHERE rules \
+yourself (IfcOwnerHistory: give LastModifiedDate whenever ChangeAction is set, or leave both unset; required \
+attributes not null; Name and GlobalId unique); and \
+ifcopenshell.geom must tessellate every product's Body. For plans and site layouts, check clearances and overlaps \
+between footprints, roads and routes with code (shapely) before writing them.
 - Templates are a contract. When the task ships templates or a schema, start each deliverable from a copy of \
 its template and keep its structure exactly: the same JSON keys and nesting (replace placeholders such as \
 <case id> with the real ids, never rename a key, e.g. no unit suffixes), the same value types (a string stays a \
