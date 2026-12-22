@@ -13,7 +13,7 @@
 # limitations under the License.
 
 name: zenaros
-model_api: google-cloud/glm-5.2
+model_api: google-cloud/nemotron-ultra
 install: >-
   uv venv --python 3.12 /opt/harness/venv
   && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
