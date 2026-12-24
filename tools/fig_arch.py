@@ -33,12 +33,12 @@ def arrow(x1, y1, x2, y2, label=None):
 box(1, 40, 20, 16, "Task container", "project folder\n(PDF, DWG, IFC, XLSX)\nbash · files · MCP tools")
 box(1, 18, 20, 16, "Grader", "scripts + LLM judge\nread deliverables\n(never seen by harness)")
 # Centre: agent loop
-box(28, 31, 26, 25, "Agent loop (reference)", "tool calls, streaming\ncontext compaction at 90k\ndeadline handling\n/tmp/notes.md survives\ncompaction")
+box(28, 31, 26, 25, "Agent loop (reference)", "tool calls, streaming\ncontext compaction\n(150k; 90k on dev model)\ndeadline handling\n/tmp/notes.md survives\ncompaction")
 # Right: our four layers
 box(61, 46, 37, 11, "1  Engineering workflow prompt", "extract all docs → checklist → early full draft\n→ count with code → cite every number", True)
 box(61, 33, 37, 11, "2  Deliverable checkpoints", "35 / 60 / 80 % of budget + rounds 25…120\nmissing or untouched starter file → forced writes", True)
 box(61, 20, 37, 11, "3  Checking-engineer gate", "first 'done' with >15 min left → reopen files,\nrecompute key numbers, fix gaps", True)
-box(61, 7, 37, 11, "4  Format validation", "IFC: ifcopenshell schema + tessellation\nDXF: ezdxf · scripts run like the checker", True)
+box(61, 7, 37, 11, "4-5  Template and format validation", "templates are a contract: keys, sheets, layers\nIFC/DXF built with their libraries, run like the checker", True)
 # Model
 box(28, 7, 26, 17, "Model endpoint", "MODEL_* / OPENAI_* env only\ndev: Nemotron 3 Ultra (free)\nStage 2: Claude Opus 5.5\nretry 404 / 408 / 429 / 5xx")
 
